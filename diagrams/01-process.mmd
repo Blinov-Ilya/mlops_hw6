@@ -1,0 +1,30 @@
+---
+config:
+  theme: neutral
+  flowchart:
+    htmlLabels: false
+    wrappingWidth: 310
+    subGraphTitleMargin:
+      top: 10
+      bottom: 28
+title: BPMN · Следующий ролик в ленте Shorts
+---
+flowchart TB
+    subgraph user["Зритель и приложение YouTube"]
+        start((Свайп)) --> request(Запросить следующий Short)
+        show(Показать выбранный ролик) --> event(Передать итог показа)
+    end
+    subgraph feed["Система рекомендаций Shorts"]
+        candidates(Получить доступных кандидатов) --> score(Запросить оценки модели)
+        score --> ready{Оценки готовы<br/>за 100 мс?}
+        ready -->|Да| best(Выбрать ролик<br/>с наибольшей оценкой)
+        ready -->|Нет| popular(Выбрать самый популярный<br/>из тех же кандидатов)
+        best --> merge{ }
+        popular --> merge
+        save(Записать показ и метку) --> finish((Метка<br/>сохранена))
+    end
+    request --> candidates
+    merge --> show
+    event --> save
+    classDef finalEvent stroke-width:4px
+    class finish finalEvent

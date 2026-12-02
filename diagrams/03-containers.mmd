@@ -1,0 +1,27 @@
+---
+config:
+  theme: neutral
+  flowchart:
+    htmlLabels: false
+    wrappingWidth: 310
+    subGraphTitleMargin:
+      top: 10
+      bottom: 28
+title: C4 · Контейнеры рекомендаций Shorts
+---
+flowchart LR
+    app["Приложение YouTube"] -->|Запрос и итог показа| api
+    cat["Каталог доступных Shorts"] -->|Кандидаты и их признаки| api
+    subgraph system["Система рекомендаций Shorts"]
+        api["API ленты · FastAPI<br/>Выбор ролика и запасное правило"]
+        ml["Сервис ранжирования · Python / HTTP<br/>Оценка кандидатов"]
+        db[("PostgreSQL<br/>Показы, признаки и метки")]
+        train["Обучение · Python / scikit-learn<br/>Пакетный запуск"]
+        api -->|Признаки зрителя и кандидатов| ml
+        ml -->|Оценки по ID| api
+        api -->|Признаки показа и его итог| db
+        db -->|История зрителя| api
+        db -->|Размеченные показы| train
+        train -->|Файл модели в образ новой версии| ml
+    end
+    api -->|ID ролика| app

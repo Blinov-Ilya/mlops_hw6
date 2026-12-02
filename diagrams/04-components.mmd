@@ -1,0 +1,23 @@
+---
+config:
+  theme: neutral
+  flowchart:
+    htmlLabels: false
+    wrappingWidth: 310
+    subGraphTitleMargin:
+      top: 10
+      bottom: 28
+title: C4 · Компоненты сервиса ранжирования
+---
+flowchart TB
+    subgraph ml["Сервис ранжирования · Python"]
+        handler["HTTP-обработчик<br/>Принимает кандидатов и историю"]
+        features["Подготовка признаков<br/>Формирует строку на каждый Short"]
+        loader["Загрузчик при старте<br/>Читает model.joblib из образа"]
+        predict["Логистическая регрессия<br/>Вычисляет вероятность просмотра половины"]
+        reply["Ответ в API ленты<br/>Пары ID ролика и вероятность"]
+        handler -->|Данные запроса| features
+        features -->|Матрица признаков| predict
+        loader -->|Модель из текущей версии| predict
+        predict -->|Оценки кандидатов| reply
+    end

@@ -1,0 +1,13 @@
+---
+config:
+  theme: neutral
+  flowchart:
+    htmlLabels: false
+title: C4 · Контекст рекомендаций Shorts
+---
+flowchart LR
+    person["Зритель<br/>Человек"] -->|Свайп| app["Приложение YouTube<br/>Внешняя система"]
+    app -->|Показывает ролик| person
+    app -->|Запрос и итог показа| sys["Система рекомендаций Shorts"]
+    sys -->|ID следующего ролика| app
+    catalog["Каталог доступных Shorts<br/>Внешняя система"] -->|Кандидаты, темы и популярность| sys
